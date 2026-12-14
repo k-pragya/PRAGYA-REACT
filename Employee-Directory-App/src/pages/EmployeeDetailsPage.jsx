@@ -1,85 +1,3 @@
-// import { Link, useParams } from "react-router-dom";
-// function EmployeeDetailsPage({ employees }) {
-//   const { id } = useParams();
-//   const employee = employees.find(
-//     (emp) => emp.id === Number(id)
-//   );
- 
-//   if (!employee) {
-//     return (
-//       <div className="bg-white rounded-xl p-10 text-center">
-//         <h2 className="text-2xl font-bold text-gray-800">
-//           Employee Not Found
-//         </h2>
- 
-//         <Link
-//           to="/employees"
-//           className="inline-block mt-5 text-blue-600 hover:underline"
-//         >
-//           Back to Employees
-//         </Link>
-//       </div>
-//     );
-//   }
- 
-//   return (
-//     <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-md border p-8">
-//       <div className="flex flex-col items-center text-center mb-8">
-//         <div className="w-24 h-24 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-4xl font-bold">
-//           {employee.name.charAt(0).toUpperCase()}
-//         </div>
- 
-//         <h2 className="text-3xl font-bold text-gray-800 mt-4">
-//           {employee.name}
-//         </h2>
- 
-//         <p className="text-gray-500">
-//           {employee.department}
-//         </p>
-//       </div>
-//       <div className="space-y-5">
-//         <div className="border-b pb-4">
-//           <p className="text-sm text-gray-500">Employee ID</p>
-//           <p className="font-semibold text-gray-800">
-//             {employee.id}
-//           </p>
-//         </div>
- 
-//         <div className="border-b pb-4">
-//           <p className="text-sm text-gray-500">Email</p>
-//           <p className="font-semibold text-gray-800">
-//             {employee.email}
-//           </p>
-//         </div>
- 
-//         <div className="border-b pb-4">
-//           <p className="text-sm text-gray-500">Department</p>
-//           <p className="font-semibold text-gray-800">
-//             {employee.department}
-//           </p>
-//         </div>
- 
-//         <div className="border-b pb-4">
-//           <p className="text-sm text-gray-500">City</p>
-//           <p className="font-semibold text-gray-800">
-//             {employee.city}
-//           </p>
-//         </div>
- 
-//       </div>
- 
-//       <Link
-//         to="/employees"
-//         className="inline-block mt-8 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition"
-//       >
-//         Back to Employee List
-//       </Link>
- 
-//     </div>
-//   );
-// }
-// export default EmployeeDetailsPage;
-
 import { Link, useParams } from "react-router-dom";
 import { useEmployees } from "../context/EmployeeContext";
  
@@ -96,35 +14,43 @@ function EmployeeDetailsPage() {
   );
  
   if (!employee) {
-    return <h2>Employee Not Found</h2>;
+    return (
+    <div className="text-center bg-white p-8 rounded-lg">
+       <h2 className="text-xl font-bold">Employee Not Found</h2>;
+       <Link to="/employees" className="text-[#142B4A] underline mt-3 inline block">
+          Back to Employees
+       </Link>
+    </div>
+    );    
   }
  
   return (
-    <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-md p-8">
-      <h2 className="text-2xl font-bold mb-6">
+    <div className="max-w-2xl mx-auto bg-white border border-[#DCC6A1] rounded-lg p-7">
+      <h2 className="text-2xl font-bold text-[#142B4A] mb-6">
         Employee Details
       </h2>
  
-      <div className="space-y-4">
+      <div className="bg-[#F7F4ED] rounded-md p-5 space-y-4">
         <p><strong>Name:</strong> {employee.name}</p>
         <p><strong>Email:</strong> {employee.email}</p>
         <p><strong>Department:</strong> {employee.department}</p>
         <p><strong>City:</strong> {employee.city}</p>
       </div>
+      <div className="flex gap-3 mt-6">
+         <Link
+            to={`/employees/${employee.id}/edit`}
+            className="bg-[#142B4A] text-white px-5 py-2 rounded-md hover:bg-[#203D60]"
+         >
+            Edit Employee
+         </Link>
  
-      <Link
-        to={`/employees/${employee.id}/edit`}
-        className="inline-block mt-7 bg-blue-600 text-white px-5 py-2 rounded-lg"
-      >
-        Edit Employee
-      </Link>
- 
-      <Link
-        to="/employees"
-        className="inline-block mt-7 ml-3 text-blue-600"
-      >
-        Back
-      </Link>
+         <Link
+           to="/employees"
+           className="bg-[#DCC6A1] text-[#142B4A] px-5 py-2 rounded-md hover:bg-[#CEB58C]"
+         >
+           Back
+         </Link>
+      </div>
     </div>
   );
 }

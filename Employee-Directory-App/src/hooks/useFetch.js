@@ -25,7 +25,7 @@ function useFetch(fetchFunction) {
       } finally {
         if (isActive) {
           setLoading(false);
-        }
+        } 
       }
     }
     fetchData();
@@ -34,11 +34,6 @@ function useFetch(fetchFunction) {
     };
   }, [fetchFunction, retryCount]);
  
-  return {
-    data,
-    loading,
-    error,
-    refetch
-  };
+  return { data, loading, error, refetch };
 }
 export default useFetch;

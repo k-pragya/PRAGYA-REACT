@@ -130,7 +130,7 @@ export async function deleteEmployee(id) {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "DELETE"
   });
- 
+  
   return handleResponse(response);
 }
 

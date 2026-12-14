@@ -1,18 +1,11 @@
 import { Link, NavLink } from "react-router-dom";
- 
 function NavBar() {
-  const appTitle =
-    import.meta.env.VITE_APP_TITLE || "Employee Management System";
- 
+  const appTitle = import.meta.env.VITE_APP_TITLE || "Employee Management System";
   const navClass = ({ isActive }) =>
-    `px-3 py-2 rounded-lg transition ${
-      isActive
-        ? "bg-blue-800 text-white"
-        : "text-blue-100 hover:bg-blue-600"
-    }`;
+    `px-3 py-2 rounded-lg transition ${ isActive ? "bg-[#DCC6A1] text-[#142B4A" : "text-white hover:bg-[#294563]" }`; 
  
   return (
-    <nav className="bg-blue-700 text-white shadow-lg">
+    <nav className="bg-[#142B4A] text-white shadow-md ">
       <div className="max-w-7xl mx-auto px-5 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
  
         <Link to="/" className="text-xl font-bold">
@@ -20,7 +13,6 @@ function NavBar() {
         </Link>
  
         <div className="flex gap-2 text-sm font-medium">
- 
           <NavLink to="/" end className={navClass}>
             Home
           </NavLink>
@@ -32,8 +24,8 @@ function NavBar() {
           <NavLink to="/employees/new" className={navClass}>
             Add Employee
           </NavLink>
- 
         </div>
+
       </div>
     </nav>
   );

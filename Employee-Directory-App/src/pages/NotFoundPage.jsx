@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 function NotFoundPage() {
   return (
-    <div className="text-center bg-white rounded-xl p-12 border">
+    <div className="text-center bg-white rounded-lg p-10 border border-[#DCC6A1]">
  
-      <h2 className="text-5xl font-bold text-blue-700">
+      <h2 className="text-5xl font-bold text-[#142B4A]">
         404
       </h2>
  
-      <h3 className="text-2xl font-semibold text-gray-800 mt-4">
+      <h3 className="text-xl font-semibold mt-4">
         Page Not Found
       </h3>
  
@@ -17,7 +17,7 @@ function NotFoundPage() {
  
       <Link
         to="/"
-        className="inline-block mt-6 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
+        className="inline-block mt-6 bg-[#142B4A] text-white px-5 py-2 rounded-md hover:bg-[#203D60]"
       >
         Go Home
       </Link>
@@ -25,4 +25,4 @@ function NotFoundPage() {
     </div>
   );
 }
-export default NotFoundPage;
+export default NotFoundPage; 

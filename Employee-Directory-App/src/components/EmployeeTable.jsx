@@ -11,7 +11,7 @@ function EmployeeTable({ employees }) {
     },
     {
       key: "email",
-      label: "Email",
+      label: "Email", 
     },
     {
       key: "department",

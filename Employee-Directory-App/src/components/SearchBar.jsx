@@ -6,8 +6,8 @@ function SearchBar({ search, setSearch }) {
     value={search}
     onChange={(e) =>
     setSearch(e.target.value)}
-    className="w-full md:w-96 px-4 py-3 bg-white border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+    className="w-full md:w-96 px-3 py-2 bg-white border border-gray-300 rounded-md outline-none focus:ring-2 focus:ring-[#DCC6A1]"
    />
   );
 }
-export default SearchBar;
+export default SearchBar; 

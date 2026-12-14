@@ -6,23 +6,19 @@ class ErrorBoundary extends Component {
       hasError: false
     };
   }
- 
   static getDerivedStateFromError() {
     return {
       hasError: true
     };
-  }
- 
+  } 
   componentDidCatch(error, info) {
     console.error("Application Error:", error, info);
   }
- 
   handleRetry = () => {
     this.setState({
       hasError: false
     });
   };
- 
   render() {
     if (this.state.hasError) {
       return (

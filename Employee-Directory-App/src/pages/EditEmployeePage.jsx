@@ -1,39 +1,3 @@
-// import { Link, useParams } from "react-router-dom";
-// import EmployeeForm from "../components/EmployeeForm";
-// function EditEmployeePage({ employees, onUpdate }) {
-//   const { id } = useParams();
-//   const employee = employees.find(
-//     (emp) => emp.id === Number(id)
-//   );
-//   if (!employee) {
-//     return (
-//       <div className="text-center bg-white rounded-xl p-10">
-//         <h2 className="text-2xl font-bold">
-//           Employee Not Found
-//         </h2>
- 
-//         <Link
-//           to="/employees"
-//           className="text-blue-600 inline-block mt-4"
-//         >
-//           Back to Employees
-//         </Link>
-//       </div>
-//     );
-//   }
- 
-//   return (
-//     <div className="max-w-3xl mx-auto">
-//       <EmployeeForm
-//         initialData={employee}
-//         onSubmit={(data) => onUpdate(employee.id, data)}
-//         submitLabel="Update Employee"
-//       />
-//     </div>
-//   );
-// }
-// export default EditEmployeePage;
-
 import { Link, useParams } from "react-router-dom";
 import EmployeeForm from "../components/EmployeeForm";
 import { useEmployees } from "../context/EmployeeContext";

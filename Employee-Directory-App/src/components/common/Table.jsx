@@ -1,13 +1,13 @@
 function Table({ columns, data, rowKey = "id" }) {
   return (
-    <div className="bg-white rounded-2xl shadow-md overflow-hidden">
+    <div className="bg-white rounded-xl border border-[#DCC6A1] overflow-hidden">
       {/* Table Header */}
-      <div className="px-6 py-4 border-b bg-blue-600 text-white flex justify-between items-center">
+      <div className="px-6 py-4 bg-[#142B4A] text-white flex justify-between items-center">
         <h2 className="text-lg font-semibold">
           Employee Records
         </h2>
 
-        <span className="bg-white text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">
+        <span className="bg-[#DCC6A1] text-[#142B4A] px-3 py-1 rounded-full text-sm font-semibold">
           {data.length} Employees
         </span>
       </div>
@@ -15,11 +15,11 @@ function Table({ columns, data, rowKey = "id" }) {
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="bg-gray-100">
+            <tr className="bg-[#F7F4ED">
               {columns.map((column) => (
                 <th
                   key={column.key}
-                  className="px-6 py-4 text-left text-sm font-bold text-gray-700 uppercase tracking-wide"
+                  className="px-6 py-4 text-left text-sm font-semibold text-[#142B4A] uppercase tracking-wide"
                 >
                   {column.label}
                 </th>
@@ -31,10 +31,10 @@ function Table({ columns, data, rowKey = "id" }) {
             {data.map((item, index) => (
               <tr
                 key={item[rowKey]}
-                className={`border-t transition duration-200 hover:bg-blue-50 ${
+                className={`border-t border-[#E8DFD0] transition-colors hover:bg-[#F7F4ED] ${
                   index % 2 === 0
                     ? "bg-white"
-                    : "bg-gray-50"
+                    : "bg-[#FAF8F3]"
                 }`}
               >
                 {columns.map((column) => (
@@ -66,4 +66,4 @@ function Table({ columns, data, rowKey = "id" }) {
     </div>
   );
 }
-export default Table;
+export default Table; 

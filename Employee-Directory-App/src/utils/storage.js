@@ -8,7 +8,7 @@ export function getStoredEmployees() {
   } catch (error) {
     console.error("Unable to read Local Storage:", error);
     return [];
-  }
+  } 
 }
  
 // Save employees to Local Storage

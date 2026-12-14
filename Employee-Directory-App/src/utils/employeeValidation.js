@@ -22,5 +22,5 @@ export function validateEmployee(formData){
     if(!formData.city.trim()){
         errors.city = "City is required";
     }
-    return errors;
+    return errors; 
 }

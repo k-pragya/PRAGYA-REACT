@@ -50,4 +50,4 @@ function employeeReducer(state, action) {
   }
 }
 export { initialState };
-export default employeeReducer;
+export default employeeReducer; 
